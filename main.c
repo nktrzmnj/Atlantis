@@ -23,7 +23,7 @@ int main()
         GameObject missle = Game_GetMissle();
         GameObject base = Game_GetBase();
 
-        if(base.status && missle.status == 0 && action == ACTION_SHOOT){
+        if(base.status && !missle.status && action == ACTION_SHOOT){
             missle.status = 1;
         }
 
@@ -31,14 +31,15 @@ int main()
             Game_Update(dt, missle.status, base.status);
         }
 
-        Render_DrawMissle(missle.x, missle.y, missle.width, missle.height, missle.status);
-        Render_DrawLaser(laser.x, laser.y, laser.width, laser.height, laser.status);
         if(Game_CheckMissleCollisions(enemy, missle)){
             Game_MissleCollisions();
         }
         if(Game_CheckLaserCollisions(laser, base)){
             Game_LaserCollisions();
         }
+
+        Render_DrawMissle(missle.x, missle.y, missle.width, missle.height, missle.status);
+        Render_DrawLaser(laser.x, laser.y, laser.width, laser.height, laser.status);
         Render_DrawShip(enemy.x, enemy.y, enemy.width, enemy.height, enemy.status);
         Render_DrawBase(base.x, base.y, base.width, base.height, base.status);
 
