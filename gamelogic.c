@@ -112,11 +112,9 @@ void Game_MissleCollisions(void)
 
     enemy.x = -SHIP_W;
     enemy.status = 1;
-    //enemy.status = 0;
 
     laser.x = -SHIP_W;
     laser.status = 1;
-    //laser.status = 0;
 }
 
 int Game_CheckLaserCollisions(GameObject laser, GameObject base)
