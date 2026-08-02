@@ -10,6 +10,8 @@ int main()
     float dt = 0.016f;
 
     while(Game_IsRunning()){
+        Render_Clear();
+
         GameAction action = Render_GetAction();
 
         if(action == ACTION_QUIT){
@@ -28,7 +30,6 @@ int main()
         if(base.status){
             Game_Update(dt, missle.status, base.status);
         }
-        Render_Clear();
 
         Render_DrawMissle(missle.x, missle.y, missle.width, missle.height, missle.status);
         Render_DrawLaser(laser.x, laser.y, laser.width, laser.height, laser.status);
