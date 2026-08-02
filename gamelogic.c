@@ -71,7 +71,7 @@ GameObject Game_GetBase(void)
     return base;
 }
 
-int Game_Update(float dt, int missle_status, int base_status)
+void Game_Update(float dt, int missle_status, int base_status)
 {
     if(enemy.status){
         enemy.x += enemy.vx * dt;
@@ -87,13 +87,10 @@ int Game_Update(float dt, int missle_status, int base_status)
         missle.status = 1;
 
         if((missle.y + missle.height) < MIN_Y){
-            missle_status = 0;
             missle.status = 0;
             missle.y = MISSLE_Y;
         }
     }
-
-    return missle_status;
 }
 
 int Game_CheckMissleCollisions(GameObject enemy, GameObject missle)

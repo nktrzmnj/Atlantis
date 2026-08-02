@@ -41,7 +41,7 @@ GameObject Game_GetBase(void);
 
 void Game_Init(void);
 
-int Game_Update(float dt, int missle_status, int base_status);
+void Game_Update(float dt, int missle_status, int base_status);
 
 void Game_Quit(void);
 
