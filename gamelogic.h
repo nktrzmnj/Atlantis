@@ -53,7 +53,7 @@ int Game_CheckMissleCollisions(GameObject enemy, GameObject missle);
 
 void Game_MissleCollisions(void);
 
-int Game_CheckLaserCollisions(GameObject enemy, GameObject missle);
+int Game_CheckLaserCollisions(GameObject laser, GameObject base);
 
 void Game_LaserCollisions(void);
 
