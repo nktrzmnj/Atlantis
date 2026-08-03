@@ -93,16 +93,16 @@ void Game_Update(float dt, int missle_status, int base_status)
     }
 }
 
-int Game_CheckMissleCollisions(GameObject enemy, GameObject missle)
+int Game_CheckMissleCollisions(const GameObject *enemy, const GameObject *missle)
 {
-    if(!enemy.status || !missle.status){
+    if(!enemy->status || !missle->status){
         return 0;
     }
 
-    return (enemy.x < missle.x + missle.width &&
-            enemy.x + enemy.width > missle.x &&
-            enemy.y < missle.y + missle.height &&
-            enemy.y + enemy.height > missle.y);
+    return (enemy->x < missle->x + missle->width &&
+            enemy->x + enemy->width > missle->x &&
+            enemy->y < missle->y + missle->height &&
+            enemy->y + enemy->height > missle->y);
 }
 
 void Game_MissleCollisions(void)
@@ -117,16 +117,16 @@ void Game_MissleCollisions(void)
     laser.status = 1;
 }
 
-int Game_CheckLaserCollisions(GameObject laser, GameObject base)
+int Game_CheckLaserCollisions(const GameObject *laser, const GameObject *base)
 {
-    if(!laser.status || !base.status){
+    if(!laser->status || !base->status){
         return 0;
     }
 
-    return (base.x < laser.x + laser.width &&
-            base.x + base.width > laser.x &&
-            base.y < laser.y + laser.height &&
-            base.y + base.height > laser.y);
+    return (base->x < laser->x + laser->width &&
+            base->x + base->width > laser->x &&
+            base->y < laser->y + laser->height &&
+            base->y + base->height > laser->y);
 }
 
 void Game_LaserCollisions(void)

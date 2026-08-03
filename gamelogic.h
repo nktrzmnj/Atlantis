@@ -49,11 +49,11 @@ void Game_Restart(void);
 
 int Game_IsRunning(void);
 
-int Game_CheckMissleCollisions(GameObject enemy, GameObject missle);
+int Game_CheckMissleCollisions(const GameObject *enemy, const GameObject *missle);
 
 void Game_MissleCollisions(void);
 
-int Game_CheckLaserCollisions(GameObject laser, GameObject base);
+int Game_CheckLaserCollisions(const GameObject *laser, const GameObject *base);
 
 void Game_LaserCollisions(void);
 

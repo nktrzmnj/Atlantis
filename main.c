@@ -31,10 +31,10 @@ int main()
             Game_Update(dt, missle.status, base.status);
         }
 
-        if(Game_CheckMissleCollisions(enemy, missle)){
+        if(Game_CheckMissleCollisions(&enemy, &missle)){
             Game_MissleCollisions();
         }
-        if(Game_CheckLaserCollisions(laser, base)){
+        if(Game_CheckLaserCollisions(&laser, &base)){
             Game_LaserCollisions();
         }
 
