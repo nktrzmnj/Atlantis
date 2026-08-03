@@ -4,48 +4,45 @@
 
 int main()
 {
+    GameState game;
+
     Render_Init();
-    Game_Init();
+    Game_Init(&game);
 
     float dt = 0.016f;
 
-    while(Game_IsRunning()){
+    while(game.is_running){
         Render_Clear();
 
         GameAction action = Render_GetAction();
 
         if(action == ACTION_QUIT){
-            Game_Quit();
+            Game_Quit(&game);
         }
 
-        GameObject enemy = Game_GetEnemy();
-        GameObject laser = Game_GetLaser();
-        GameObject missle = Game_GetMissle();
-        GameObject base = Game_GetBase();
-
-        if(base.status && !missle.status && action == ACTION_SHOOT){
-            missle.status = 1;
+        if(game.base.status && !game.missile.status && action == ACTION_SHOOT){
+            game.missile.status = 1;
         }
 
-        if(base.status){
-            Game_Update(dt, missle.status, base.status);
+        if(game.base.status){
+            Game_Update(dt, &game);
         }
 
-        if(Game_CheckMissleCollisions(&enemy, &missle)){
-            Game_MissleCollisions();
+        if(Game_CheckMissileCollisions(&game)){
+            Game_MissileCollisions(&game);
         }
-        if(Game_CheckLaserCollisions(&laser, &base)){
-            Game_LaserCollisions();
+        if(Game_CheckLaserCollisions(&game)){
+            Game_LaserCollisions(&game);
         }
 
-        Render_DrawMissle(missle.x, missle.y, missle.width, missle.height, missle.status);
-        Render_DrawLaser(laser.x, laser.y, laser.width, laser.height, laser.status);
-        Render_DrawShip(enemy.x, enemy.y, enemy.width, enemy.height, enemy.status);
-        Render_DrawBase(base.x, base.y, base.width, base.height, base.status);
+        Render_DrawMissile(&game.missile);
+        Render_DrawLaser(&game.laser);
+        Render_DrawShip(&game.enemy);
+        Render_DrawBase(&game.base);
 
-        Render_GameOver(base.status);
-        if(!base.status && action == ACTION_RESTART){
-            Game_Restart();
+        Render_GameOver(game.base.status);
+        if(!game.base.status && action == ACTION_RESTART){
+            Game_Restart(&game);
         }
 
         Render_Update();

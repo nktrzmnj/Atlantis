@@ -1,136 +1,130 @@
 #include "gamelogic.h"
 
-static GameObject enemy;
-static GameObject missle;
-static GameObject base;
-static GameObject laser;
-static int is_running = 1;
-
-int Game_IsRunning(void)
+int Game_IsRunning(GameState* game)
 {
-    return is_running;
+    return game->is_running;
 }
 
-void Game_Quit(void)
+void Game_Quit(GameState* game)
 {
-    is_running = 0;
+    game->is_running = 0;
 }
 
-void Game_Restart(void)
+void Game_Restart(GameState* game)
 {
-   Game_Init();
+   Game_Init(game);
 }
 
-void Game_Init(void)
+void Game_Init(GameState* game)
 {
-    enemy.x = SHIP_X;
-    enemy.y = SHIP_Y;
-    enemy.width = SHIP_W;
-    enemy.height = SHIP_H;
-    enemy.vx = SHIP_SPEED_X;
-    enemy.status = 1;
+    game->enemy.x = SHIP_X;
+    game->enemy.y = SHIP_Y;
+    game->enemy.width = SHIP_W;
+    game->enemy.height = SHIP_H;
+    game->enemy.vx = SHIP_SPEED_X;
+    game->enemy.status = 1;
 
-    missle.x = MISSLE_X;
-    missle.y = MISSLE_Y;
-    missle.width = MISSLE_W;
-    missle.height = MISSLE_H;
-    missle.vy = MISSLE_SPEED_Y;
-    missle.status = 0;
+    game->missile.x = MISSLE_X;
+    game->missile.y = MISSLE_Y;
+    game->missile.width = MISSLE_W;
+    game->missile.height = MISSLE_H;
+    game->missile.vy = MISSLE_SPEED_Y;
+    game->missile.status = 0;
 
-    base.x = BASE_X;
-    base.y = BASE_Y;
-    base.width = BASE_W;
-    base.height = BASE_H;
-    base.status = 1;
+    game->base.x = BASE_X;
+    game->base.y = BASE_Y;
+    game->base.width = BASE_W;
+    game->base.height = BASE_H;
+    game->base.status = 1;
 
-    laser.x = SHIP_X;
-    laser.y = (SHIP_Y + SHIP_H);
-    laser.width = LASER_W;
-    laser.height = (MAX_Y - (SHIP_Y + SHIP_H));
-    laser.vx = SHIP_SPEED_X;
-    laser.status = 1;
+    game->laser.x = SHIP_X;
+    game->laser.y = (SHIP_Y + SHIP_H);
+    game->laser.width = LASER_W;
+    game->laser.height = (MAX_Y - (SHIP_Y + SHIP_H));
+    game->laser.vx = SHIP_SPEED_X;
+    game->laser.status = 1;
 }
 
-GameObject Game_GetEnemy(void)
+GameObject Game_GetEnemy(GameState* game)
 {
-    return enemy;
+    return game->enemy;
 }
 
-GameObject Game_GetLaser(void)
+GameObject Game_GetLaser(GameState* game)
 {
-    return laser;
+    return game->laser;
 }
 
-GameObject Game_GetMissle(void)
+GameObject Game_GetMissile(GameState* game)
 {
-    return missle;
+    return game->missile;
 }
 
-GameObject Game_GetBase(void)
+GameObject Game_GetBase(GameState* game)
 {
-    return base;
+    return game->base;
 }
 
-void Game_Update(float dt, int missle_status, int base_status)
+void Game_Update(float dt, GameState* game)
 {
-    if(enemy.status){
-        enemy.x += enemy.vx * dt;
-        laser.x += laser.vx * dt;
+    if(game->enemy.status){
+        game->enemy.x += game->enemy.vx * dt;
+        game->laser.x += game->laser.vx * dt;
     }
-    if(enemy.x > MAX_X){
-        enemy.x = -SHIP_W;
-        laser.x = -SHIP_W;
+    if(game->enemy.x > MAX_X){
+        game->enemy.x = -SHIP_W;
+        game->laser.x = -SHIP_W;
     }
 
-    if(missle_status && base_status){
-        missle.y -= missle.vy * dt;
-        missle.status = 1;
+    if(game->missile.status && game->base.status){
+        game->missile.y -= game->missile.vy * dt;
+        game->missile.status = 1;
 
-        if((missle.y + missle.height) < MIN_Y){
-            missle.status = 0;
-            missle.y = MISSLE_Y;
+        if((game->missile.y + game->missile.height) < MIN_Y){
+            game->missile.status = 0;
+            game->missile.y = MISSLE_Y;
         }
     }
 }
 
-int Game_CheckMissleCollisions(const GameObject *enemy, const GameObject *missle)
+int Game_CheckMissileCollisions(const GameState* game)
 {
-    if(!enemy->status || !missle->status){
+    if(!game->enemy.status || !game->missile.status){
         return 0;
     }
 
-    return (enemy->x < missle->x + missle->width &&
-            enemy->x + enemy->width > missle->x &&
-            enemy->y < missle->y + missle->height &&
-            enemy->y + enemy->height > missle->y);
+    return (game->enemy.x < game->missile.x + game->missile.width &&
+            game->enemy.x + game->enemy.width > game->missile.x &&
+            game->enemy.y < game->missile.y + game->missile.height &&
+            game->enemy.y + game->enemy.height > game->missile.y);
 }
 
-void Game_MissleCollisions(void)
+void Game_MissileCollisions(GameState* game)
 {
-    missle.y = MISSLE_Y;
-    missle.status = 0;
+    game->missile.y = MISSLE_Y;
+    game->missile.status = 0;
 
-    enemy.x = -SHIP_W;
-    enemy.status = 1;
+    game->enemy.x = -SHIP_W;
+    game->enemy.status = 1;
 
-    laser.x = -SHIP_W;
-    laser.status = 1;
+    game->laser.x = -SHIP_W;
+    game->laser.status = 1;
 }
 
-int Game_CheckLaserCollisions(const GameObject *laser, const GameObject *base)
+int Game_CheckLaserCollisions(const GameState* game)
 {
-    if(!laser->status || !base->status){
+    if(!game->laser.status || !game->base.status){
         return 0;
     }
 
-    return (base->x < laser->x + laser->width &&
-            base->x + base->width > laser->x &&
-            base->y < laser->y + laser->height &&
-            base->y + base->height > laser->y);
+    return (game->base.x < game->laser.x + game->laser.width &&
+            game->base.x + game->base.width > game->laser.x &&
+            game->base.y < game->laser.y + game->laser.height &&
+            game->base.y + game->base.height > game->laser.y);
 }
 
-void Game_LaserCollisions(void)
+void Game_LaserCollisions(GameState* game)
 {
-    base.status = 0;
-    missle.status = 0;
+    game->base.status = 0;
+    game->missile.status = 0;
 }

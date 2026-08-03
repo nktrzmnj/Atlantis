@@ -23,39 +23,39 @@ void Render_Init(void)
     K_ClearKeys(0);
 }
 
-void Render_DrawShip(float x, float y, int width, int height, int status)
+void Render_DrawShip(const GameObject* enemy)
 {
-    if(status){
+    if(enemy->status){
         K_SetDrawColor(0, KBGI_YELLOW);
         K_SetFillColor(0, KBGI_YELLOW);
-        K_Rectangle(0, (int)x, (int)y, (int)(x + width), (int)(y + height));
+        K_Rectangle(0, (int)enemy->x, (int)enemy->y, (int)(enemy->x + enemy->width), (int)(enemy->y + enemy->height));
     }
 }
 
-void Render_DrawLaser(float x, float y, int width, int height, int status)
+void Render_DrawLaser(const GameObject* laser)
 {
-    if(status){
+    if(laser->status){
         K_SetDrawColor(0, KBGI_BLUE);
         K_SetFillColor(0, KBGI_BLUE);
-        K_Rectangle(0, (int)x, (int)y, (int)(x + width), (int)(y + height));
+        K_Rectangle(0, (int)laser->x, (int)laser->y, (int)(laser->x + laser->width), (int)(laser->y + laser->height));
     }
 }
 
-void Render_DrawMissle(float x, float y, int width, int height, int status)
+void Render_DrawMissile(const GameObject* missile)
 {
-    if(status){
+    if(missile->status){
         K_SetDrawColor(0, KBGI_RED);
         K_SetFillColor(0, KBGI_RED);
-        K_Rectangle(0, (int)x, (int)y, (int)(x + width), (int)(y + height));
+        K_Rectangle(0, (int)missile->x, (int)missile->y, (int)(missile->x + missile->width), (int)(missile->y + missile->height));
     }
 }
 
-void Render_DrawBase(float x, float y, int width, int height, int status)
+void Render_DrawBase(const GameObject* base)
 {
-    if(status){
+    if(base->status){
         K_SetDrawColor(0, KBGI_WHITE);
         K_SetFillColor(0, KBGI_WHITE);
-        K_Rectangle(0, (int)x, (int)y, (int)(x + width), (int)(y + height));
+        K_Rectangle(0, (int)base->x, (int)base->y, (int)(base->x + base->width), (int)(base->y + base->height));
     }
 }
 

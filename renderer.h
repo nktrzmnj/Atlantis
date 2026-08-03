@@ -1,6 +1,8 @@
 #ifndef RENDERER_H
 #define RENDERER_H
 
+#include "game_object.h"
+
 typedef enum {
     ACTION_NONE = 0,
     ACTION_SHOOT,
@@ -12,13 +14,13 @@ GameAction Render_GetAction(void);
 
 void Render_Init(void);
 
-void Render_DrawShip(float x, float y, int width, int height, int status);
+void Render_DrawShip(const GameObject* enemy);
 
-void Render_DrawLaser(float x, float y, int width, int height, int status);
+void Render_DrawLaser(const GameObject* laser);
 
-void Render_DrawMissle(float x, float y, int width, int height, int status);
+void Render_DrawMissile(const GameObject* missile);
 
-void Render_DrawBase(float x, float y, int width, int height, int status);
+void Render_DrawBase(const GameObject* base);
 
 void Render_GameOver(int status);
 
