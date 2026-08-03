@@ -1,6 +1,5 @@
 #include "kbgi_files/kbgi_lib.h"
 #include "renderer.h"
-#include <stdio.h>
 
 GameAction Render_GetAction(void)
 {

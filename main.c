@@ -1,6 +1,5 @@
 #include "renderer.h"
 #include "gamelogic.h"
-#include <stdio.h>
 
 int main()
 {
