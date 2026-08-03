@@ -4,31 +4,32 @@
 
 #include "game_object.h"
 
-#define WIN_W (640)
-#define WIN_H (480)
-#define MAX_X (WIN_W-1)
-#define MAX_Y (WIN_H-1)
+#define VIRTUAL_W (10000)
+#define VIRTUAL_H (10000)
+
+#define MAX_X (VIRTUAL_W-1)
+#define MAX_Y (VIRTUAL_H-1)
 #define MIN_X (0)
 #define MIN_Y (0)
 
-#define SHIP_X (0.0f)
-#define SHIP_Y (100.0f)
-#define SHIP_W (100.0f)
-#define SHIP_H (50.0f)
-#define SHIP_SPEED_X (300.0f)
+#define SHIP_X (0) // (0/640) * 10000
+#define SHIP_Y (2083) // (100/480) * 10000
+#define SHIP_W (1562) // (100/640) * 10000
+#define SHIP_H (1041) // (50/480) * 10000
+#define SHIP_SPEED_X (4687) // (300/640) * 10000
 
-#define MISSLE_X (319.0f)
-#define MISSLE_Y (479.0f)
-#define MISSLE_W (3.0f)
-#define MISSLE_H (20.0f)
-#define MISSLE_SPEED_Y (1000.0f)
+#define MISSLE_X (4984) // (319/640) * 10000
+#define MISSLE_Y (9979) // (479/480) * 10000
+#define MISSLE_W (47) // (3/640) * 10000
+#define MISSLE_H (416) // (20/480) * 10000
+#define MISSLE_SPEED_Y (20833) // (1000/480) * 10000
 
-#define BASE_X (300.0f)
-#define BASE_Y (469.0f)
-#define BASE_W (40.0f)
-#define BASE_H (10.0f)
+#define BASE_X (4687) // (300/640) * 10000
+#define BASE_Y (9770) // (469/480) * 10000
+#define BASE_W (625) // (40/640) * 10000
+#define BASE_H (208) // (10/480) * 10000
 
-#define LASER_W (5.0f)
+#define LASER_W (78) // (5/640) * 10000
 
 typedef struct {
     GameObject enemy;
