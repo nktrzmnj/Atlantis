@@ -67,13 +67,11 @@ GameObject Game_GetBase(GameState* game)
     return game->base;
 }
 
-void Game_Update(float dt, GameState* game)
+void Game_Update(GameState* game)
 {
     if(game->enemy.status){
-        //game->enemy.x += game->enemy.vx * dt;
-        game->enemy.x += FP_MUL(game->enemy.vx, FLOAT2FP(dt));
-        //game->laser.x += game->laser.vx * dt;
-        game->laser.x += FP_MUL(game->laser.vx, FLOAT2FP(dt));
+        game->enemy.x += FP_MUL(game->enemy.vx, GAME_DT_FP);
+        game->laser.x += FP_MUL(game->laser.vx, GAME_DT_FP);
     }
     if(game->enemy.x > MAX_X){
         game->enemy.x = -SHIP_W;
@@ -81,8 +79,7 @@ void Game_Update(float dt, GameState* game)
     }
 
     if(game->missile.status && game->base.status){
-        //game->missile.y -= game->missile.vy * dt;
-        game->missile.y -= FP_MUL(game->missile.vy, FLOAT2FP(dt));
+        game->missile.y -= FP_MUL(game->missile.vy, GAME_DT_FP);
         game->missile.status = 1;
 
         if((game->missile.y + game->missile.height) < MIN_Y){

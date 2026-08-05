@@ -21,7 +21,7 @@ GameObject Game_GetBase(GameState* game);
 
 void Game_Init(GameState* game);
 
-void Game_Update(float dt, GameState* game);
+void Game_Update(GameState* game);
 
 void Game_Quit(GameState* game);
 

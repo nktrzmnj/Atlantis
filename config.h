@@ -9,6 +9,8 @@
 #define FP_SHIFT (16)
 #define FP_SCALE (1 << FP_SHIFT)
 
+#define GAME_DT_FP (FP_SCALE / 100)
+
 #define INT2FP(x) ((x) << FP_SHIFT)
 #define FP2INT(x) ((x) >> FP_SHIFT)
 #define FLOAT2FP(x) ((int32_t)((x) * FP_SCALE))

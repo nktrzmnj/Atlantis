@@ -8,8 +8,6 @@ int main()
     Render_Init();
     Game_Init(&game);
 
-    float dt = 0.016f;
-
     while(game.is_running){
         Render_Clear();
         GameAction action = Render_GetAction();
@@ -23,7 +21,7 @@ int main()
         }
 
         if(game.base.status){
-            Game_Update(dt, &game);
+            Game_Update(&game);
         }
 
         if(Game_CheckMissileCollisions(&game)){
