@@ -4,12 +4,13 @@
 int main()
 {
     GameState game;
+    RenderState rstate;
 
     Render_Init();
     Game_Init(&game);
+    Render_InitState(&rstate, &game.enemy, &game.missile, &game.base, &game.laser);
 
     while(game.is_running){
-        Render_Clear();
         GameAction action = Render_GetAction();
 
         if(action == ACTION_QUIT){
@@ -31,14 +32,12 @@ int main()
             Game_LaserCollisions(&game);
         }
 
-        Render_DrawMissile(&game.missile);
-        Render_DrawLaser(&game.laser);
-        Render_DrawShip(&game.enemy);
-        Render_DrawBase(&game.base);
+        Render_DrawFrame(&rstate, &game.enemy, &game.missile, &game.base, &game.laser);
 
         Render_GameOver(game.base.status);
         if(!game.base.status && action == ACTION_RESTART){
             Game_Restart(&game);
+            Render_Clear();
         }
 
         Render_Update();

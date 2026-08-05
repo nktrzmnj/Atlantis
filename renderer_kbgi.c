@@ -1,7 +1,6 @@
 #include "kbgi_files/kbgi_lib.h"
 #include "renderer.h"
 
-
 GameAction Render_GetAction(void)
 {
     int key = K_ReadKey(0);
@@ -14,6 +13,21 @@ GameAction Render_GetAction(void)
     }
 }
 
+static void DrawObject(const GameObject* obj, int color)
+{
+    if(obj->status){
+        K_SetFillColor(0, color);
+        K_SetDrawColor(0, color);
+
+        int x = FP2INT(obj->x);
+        int y = FP2INT(obj->y);
+        int w = FP2INT(obj->width);
+        int h = FP2INT(obj->height);
+
+        K_Rectangle(0, x, y, x + w, y + h);
+    }
+}
+
 void Render_Init(void)
 {
     K_kbgi();
@@ -23,65 +37,39 @@ void Render_Init(void)
     K_ClearKeys(0);
 }
 
-void Render_DrawShip(const GameObject* enemy)
+void Render_InitState(RenderState* rstate, 
+                    const GameObject* enemy, 
+                    const GameObject* missile,
+                    const GameObject* base,
+                    const GameObject* laser
+                )
 {
-    if(enemy->status){
-        K_SetDrawColor(0, KBGI_YELLOW);
-        K_SetFillColor(0, KBGI_YELLOW);
-
-        int x = FP2INT(enemy->x);
-        int y = FP2INT(enemy->y);
-        int w = FP2INT(enemy->width);
-        int h = FP2INT(enemy->height);
-
-        K_Rectangle(0, x, y, x + w, y + h);
-    }
+    rstate->prev_enemy = *enemy;
+    rstate->prev_missile = *missile;
+    rstate->prev_base = *base;
+    rstate->prev_laser = *laser;
 }
 
-void Render_DrawLaser(const GameObject* laser)
+void Render_DrawFrame(RenderState* rstate, 
+                    const GameObject* enemy, 
+                    const GameObject* missile,
+                    const GameObject* base,
+                    const GameObject* laser
+                )
 {
-    if(laser->status){
-        K_SetDrawColor(0, KBGI_BLUE);
-        K_SetFillColor(0, KBGI_BLUE);
+    DrawObject(&rstate->prev_enemy, KBGI_BLACK);
+    DrawObject(&rstate->prev_missile, KBGI_BLACK);
+    DrawObject(&rstate->prev_laser, KBGI_BLACK);
 
-        int x = FP2INT(laser->x);
-        int y = FP2INT(laser->y);
-        int w = FP2INT(laser->width);
-        int h = FP2INT(laser->height);
+    DrawObject(enemy, KBGI_YELLOW);
+    DrawObject(missile, KBGI_RED);
+    DrawObject(laser, KBGI_BLUE);
+    DrawObject(base, KBGI_WHITE);
 
-        K_Rectangle(0, x, y, x + w, y + h);
-    }
-}
-
-void Render_DrawMissile(const GameObject* missile)
-{
-    if(missile->status){
-
-        K_SetDrawColor(0, KBGI_RED);
-        K_SetFillColor(0, KBGI_RED);
-        
-        int x = FP2INT(missile->x);
-        int y = FP2INT(missile->y);
-        int w = FP2INT(missile->width);
-        int h = FP2INT(missile->height);
-
-        K_Rectangle(0, x, y, x + w, y + h);
-    }
-}
-
-void Render_DrawBase(const GameObject* base)
-{
-    if(base->status){
-        K_SetDrawColor(0, KBGI_WHITE);
-        K_SetFillColor(0, KBGI_WHITE);
-        
-        int x = FP2INT(base->x);
-        int y = FP2INT(base->y);
-        int w = FP2INT(base->width);
-        int h = FP2INT(base->height);
-
-        K_Rectangle(0, x, y, x + w, y + h);
-    }
+    rstate->prev_enemy = *enemy;
+    rstate->prev_missile = *missile;
+    rstate->prev_base = *base;
+    rstate->prev_laser = *laser;
 }
 
 void Render_GameOver(int status)

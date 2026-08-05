@@ -13,12 +13,6 @@ typedef struct {
     int is_running;
 } GameState;
 
-
-GameObject Game_GetEnemy(GameState* game);
-GameObject Game_GetLaser(GameState* game);
-GameObject Game_GetMissile(GameState* game);
-GameObject Game_GetBase(GameState* game);
-
 void Game_Init(GameState* game);
 
 void Game_Update(GameState* game);

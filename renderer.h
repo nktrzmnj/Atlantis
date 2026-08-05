@@ -13,6 +13,27 @@ typedef enum {
 
 GameAction Render_GetAction(void);
 
+typedef struct {
+    GameObject prev_enemy;
+    GameObject prev_missile;
+    GameObject prev_base;
+    GameObject prev_laser;
+} RenderState;
+
+void Render_InitState(RenderState* rstate, 
+                    const GameObject* enemy, 
+                    const GameObject* missile,
+                    const GameObject* base,
+                    const GameObject* laser
+                );
+
+void Render_DrawFrame(RenderState* rstate, 
+                    const GameObject* enemy, 
+                    const GameObject* missile,
+                    const GameObject* base,
+                    const GameObject* laser
+                );
+
 void Render_Init(void);
 
 void Render_DrawShip(const GameObject* enemy);
