@@ -8,7 +8,7 @@ int main()
     Render_Init();
     Game_Init(&game);
 
-    float dt = 0.016f;
+    float dt = 0.017f;
 
     while(game.is_running){
         Render_Clear();
