@@ -8,11 +8,10 @@ int main()
     Render_Init();
     Game_Init(&game);
 
-    float dt = 0.017f;
+    float dt = 0.016f;
 
     while(game.is_running){
         Render_Clear();
-
         GameAction action = Render_GetAction();
 
         if(action == ACTION_QUIT){

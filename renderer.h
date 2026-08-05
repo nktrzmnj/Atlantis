@@ -1,6 +1,7 @@
 #ifndef RENDERER_H
 #define RENDERER_H
 
+#include "config.h"
 #include "game_object.h"
 
 typedef enum {

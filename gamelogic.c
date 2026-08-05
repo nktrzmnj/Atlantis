@@ -17,30 +17,32 @@ void Game_Restart(GameState* game)
 
 void Game_Init(GameState* game)
 {
-    game->enemy.x = SHIP_X;
-    game->enemy.y = SHIP_Y;
+    game->is_running = 1;
+
+    game->enemy.x = SHIP_START_X;
+    game->enemy.y = SHIP_START_Y;
     game->enemy.width = SHIP_W;
     game->enemy.height = SHIP_H;
     game->enemy.vx = SHIP_SPEED_X;
     game->enemy.status = 1;
 
-    game->missile.x = MISSLE_X;
-    game->missile.y = MISSLE_Y;
-    game->missile.width = MISSLE_W;
-    game->missile.height = MISSLE_H;
-    game->missile.vy = MISSLE_SPEED_Y;
+    game->missile.x = MISSILE_START_X;
+    game->missile.y = MISSILE_START_Y;
+    game->missile.width = MISSILE_W;
+    game->missile.height = MISSILE_H;
+    game->missile.vy = MISSILE_SPEED_Y;
     game->missile.status = 0;
 
-    game->base.x = BASE_X;
-    game->base.y = BASE_Y;
+    game->base.x = BASE_START_X;
+    game->base.y = BASE_START_Y;
     game->base.width = BASE_W;
     game->base.height = BASE_H;
     game->base.status = 1;
 
-    game->laser.x = SHIP_X;
-    game->laser.y = (SHIP_Y + SHIP_H);
+    game->laser.x = SHIP_START_X;
+    game->laser.y = (SHIP_START_Y + SHIP_H);
     game->laser.width = LASER_W;
-    game->laser.height = (MAX_Y - (SHIP_Y + SHIP_H));
+    game->laser.height = (MAX_Y - (SHIP_START_Y + SHIP_H));
     game->laser.vx = SHIP_SPEED_X;
     game->laser.status = 1;
 }
@@ -68,8 +70,10 @@ GameObject Game_GetBase(GameState* game)
 void Game_Update(float dt, GameState* game)
 {
     if(game->enemy.status){
-        game->enemy.x += game->enemy.vx * dt;
-        game->laser.x += game->laser.vx * dt;
+        //game->enemy.x += game->enemy.vx * dt;
+        game->enemy.x += FP_MUL(game->enemy.vx, FLOAT2FP(dt));
+        //game->laser.x += game->laser.vx * dt;
+        game->laser.x += FP_MUL(game->laser.vx, FLOAT2FP(dt));
     }
     if(game->enemy.x > MAX_X){
         game->enemy.x = -SHIP_W;
@@ -77,12 +81,13 @@ void Game_Update(float dt, GameState* game)
     }
 
     if(game->missile.status && game->base.status){
-        game->missile.y -= game->missile.vy * dt;
+        //game->missile.y -= game->missile.vy * dt;
+        game->missile.y -= FP_MUL(game->missile.vy, FLOAT2FP(dt));
         game->missile.status = 1;
 
         if((game->missile.y + game->missile.height) < MIN_Y){
             game->missile.status = 0;
-            game->missile.y = MISSLE_Y;
+            game->missile.y = MISSILE_START_Y;
         }
     }
 }
@@ -101,7 +106,7 @@ int Game_CheckMissileCollisions(const GameState* game)
 
 void Game_MissileCollisions(GameState* game)
 {
-    game->missile.y = MISSLE_Y;
+    game->missile.y = MISSILE_START_Y;
     game->missile.status = 0;
 
     game->enemy.x = -SHIP_W;
